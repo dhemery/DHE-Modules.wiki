@@ -6,8 +6,8 @@ When triggered,
 
 - **Single-Stage.**
 The envelope progresses
-from its current output level
-to the target level,
+from its current output voltage
+to the target voltage,
 then ends.
 
 - **Chainable.**
@@ -22,7 +22,7 @@ from exponential to linear to logarithmic.
 
 ### Knobs
 
-- **DURATION** determines how long *Stage* takes to progress from the current level to the target level.
+- **DURATION** determines how long *Stage* takes to progress from the current voltage to the target voltage.
   The range is 0.002417 to 10 seconds, with a 1 second duration at the center position.
 - **LEVEL** determines the voltage level that *Stage* emits at the end of its envelope.
   The range is 0 to 10 volts.
@@ -33,32 +33,34 @@ from exponential to linear to logarithmic.
 
 ### Input Ports
 
-- **IN** (CV):
+- **IN (voltage):**
   An incoming envelope signal.
-- **TRIG** (trigger):
-  Initiates this *Stage's* envelope.
+- **TRIG (trigger):**
+  Initiates an envelope starting at the voltage at the *IN* port.
   If a trigger signal arrives while the *Stage* is generating an envelope,
-  it begins a new envelope starting at its current level.
-- **DEFER** (gate):
-  Causes this *Stage* to defer to its input value.
+  it initiates a new envelope starting at its current level.
+- **DEFER (gate):**
+  Causes this *Stage* to emit the voltage at the *IN* port.
   When the *defer* gate is high,
-  the *Stage* emits its input value
+  the *Stage* emits its input voltage
   and ignores incoming triggers.
   When the *defer* gate transitions from low to high
   the *Stage* terminates any envelope it might have been generating,
   without sending an *End of Cycle* signal.
+  Note that if the input voltage is outside the range of 0 to 10 volts
+  the output is clipped to 0 to 10 volts.
 
 ### Output Ports
 
-- **OUT** (CV):
+- **OUT (voltage):**
   The signal produced by this *Stage.*
   This could be
   the current envelope value (if this *Stage* is generating an envelope),
   the value of the *Level* knob (if this *Stage* is not generating an envelope),
   or the value of the input port (if this *Stage* is deferring).
-- **EOC** (trigger):
+- **EOC (trigger):**
   Sent when this stage reaches the end of the envelope it is generating.
-- **ACTIVE** (gate):
+- **ACTIVE (gate):**
   Indicates that this *Stage* is either 
   generating an envelope
   or deferring to its input.
@@ -81,4 +83,3 @@ regardless of the input and target levels.
 If *Stage* is triggered
 at a moment when the input is exactly the same as the target value,
 the contour will be a flat line.
-
