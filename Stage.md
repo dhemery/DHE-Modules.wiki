@@ -18,6 +18,12 @@ to produce multi-stage envelopes.
 The shape of the envelope can be specified,
 from exponential to linear to logarithmic.
 
+For details, see:
+
+- [[Stage Panel: Knobs and Ports]]
+- [[Stage: States and Events]]
+- [[Stage: Usage]]
+
 ## The Stage Panel
 
 ### Knobs
