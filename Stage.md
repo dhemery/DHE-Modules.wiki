@@ -6,9 +6,9 @@ When triggered,
 
 - **Single-Stage.**
 The envelope progresses
-from its current output voltage
+from *Stage's* input voltage
 to the target voltage,
-then ends.
+then holds the target voltage.
 
 - **Chainable.**
 *Stage* modules can be combined
@@ -22,11 +22,11 @@ from exponential to linear to logarithmic.
 
 ### Knobs
 
-- **DURATION** determines how long *Stage* takes to progress from the current voltage to the target voltage.
+- **DURATION** determines the duration of the envelope.
   The range is 0.002417 to 10 seconds, with a 1 second duration at the center position.
-- **LEVEL** determines the voltage level that *Stage* emits at the end of its envelope.
+- **LEVEL** determines the envelope's ending voltage.
   The range is 0 to 10 volts.
-- **SHAPE** determines the shape of the envelope produced by this *Stage.*
+- **SHAPE** determines the shape of the envelope.
   The center position produces a linear shape.
   Counterclockwise positions produce logarithmic shapes.
   Clockwise positions produce exponential shapes.
@@ -34,38 +34,54 @@ from exponential to linear to logarithmic.
 ### Input Ports
 
 - **IN (voltage):**
-  An incoming envelope signal.
+  An incoming voltage signal.
 - **TRIG (trigger):**
-  Initiates an envelope starting at the voltage at the *IN* port.
-  If a trigger signal arrives while the *Stage* is generating an envelope,
-  it initiates a new envelope starting at its current level.
+  A *TRIG* pulse initiates the envelope,
+  beginning with the voltage currently at the *IN* port.
 - **DEFER (gate):**
-  Causes this *Stage* to emit the voltage at the *IN* port.
-  When the *defer* gate is high,
-  the *Stage* emits its input voltage
-  and ignores incoming triggers.
-  When the *defer* gate transitions from low to high
-  the *Stage* terminates any envelope it might have been generating,
-  without sending an *End of Cycle* signal.
-  Note that if the input voltage is outside the range of 0 to 10 volts
-  the output is clipped to 0 to 10 volts.
+  When the *DEFER* gate is high,
+  *Stage* defers to its input
+  by emitting the voltage at the *IN* port,
+  regardless of other settings.
 
 ### Output Ports
 
 - **OUT (voltage):**
   The signal produced by this *Stage.*
-  This could be
-  the current envelope value (if this *Stage* is generating an envelope),
-  the value of the *Level* knob (if this *Stage* is not generating an envelope),
-  or the value of the input port (if this *Stage* is deferring).
 - **EOC (trigger):**
-  Sent when this stage reaches the end of the envelope it is generating.
+  The *EOC* port
+  emits a short pulse at the end of each envelope.
 - **ACTIVE (gate):**
-  Indicates that this *Stage* is either 
+  Indicates that this *Stage* is either
   generating an envelope
   or deferring to its input.
 
-## Using Stage
+## States and Timing
+
+- On starting, *Stage* sets its *holding* value to 0 volts and enters *holding* state.
+- In *Holding* state:
+  - 
+  It remains in this state
+  until either *TRIG* is triggered
+  or *DEFER* goes high.
+- When *DEFER* transitions from low to high:
+  - Any envelope in progress is immediately stopped.
+- While *DEFER* is high:
+  - The voltage on the *IN* port
+    is sent to the *OUT* port,
+    regardless of other settings or inputs.
+  - Incoming triggers have no effect.
+- While *DEFER* is low, an incoming *TRIG* pulse:
+  - Interrupts any envelop in progress.
+  - Initiates a new envelope,
+    starting with the voltage at the *IN* port.
+- When *DEFER* transitions from high to low:
+  - The the envelope remains inactive until retriggered.
+  - *Stage* outputs and *Stage* will output
+  whatever value was on the *IN* port
+  at the time *DEFER* went low.
+
+## Usage Notes
 
 When the envelope stage ends,
 *Stage* sends an *End of Cycle* pulse.
