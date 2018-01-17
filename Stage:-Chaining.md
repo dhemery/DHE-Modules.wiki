@@ -1,0 +1,1 @@
+Stage modules can be chained to create multi-stage envelopes.
