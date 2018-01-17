@@ -1,5 +1,3 @@
-## States and Events
-
 At any time,
 Stage can be one of four states,
 each defined by what it emits at the *OUT* port:
@@ -17,7 +15,7 @@ each defined by what it emits at the *OUT* port:
 
 When Stage starts, it sets its *hold* voltage to 0.0 volts and begins *HOLDING.*
 
-### Holding
+## Holding
 
 When *HOLDING:*
 
@@ -30,7 +28,7 @@ When *HOLDING:*
 - If the *DEFER* gate goes high,
   Stage begins *DEFERRING.*
 
-### Generating
+## Generating
 
 When *GENERATING:*
 
@@ -51,7 +49,7 @@ When *GENERATING:*
   and begins *DEFERRING.*
   No *EOC* pulse is emitted.
 
-### Leveling
+## Leveling
 
 When *LEVELING:*
 
@@ -62,7 +60,7 @@ When *LEVELING:*
 - If the *DEFER* gate goes high,
   Stage begins *DEFERRING.*
 
-### Deferring
+## Deferring
 
 When *DEFERRING:*
 
