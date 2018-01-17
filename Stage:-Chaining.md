@@ -1,3 +1,4 @@
 Stage modules can be chained to create multi-stage envelopes.
 
-![A four-stage envelope](images/stage-chained.png)
+![Stage GUI Panel](images/stage-blank.png)
+![A four-stage envelope chain](images/stage-chained.png)
