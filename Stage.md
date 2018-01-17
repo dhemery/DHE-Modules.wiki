@@ -20,8 +20,8 @@ from exponential to linear to logarithmic.
 
 For details, see:
 
-- [[Stage: Knobs and Ports]].
-  The user interface.
+- [[Stage: User Interface]].
+  Brief descriptions of the knobs and ports.
 - [[Stage: Usage]].
   Chaining Stages and other ideas.
 - [[Stage: States and Events]].
