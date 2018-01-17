@@ -57,14 +57,22 @@ from exponential to linear to logarithmic.
 
 ## States and Events
 
-At any time, Stage can be one of four states:
+At any time,
+Stage can be one of four states,
+each defined by what it emits at the *OUT* port:
 
-- **HOLDING:** Emitting a fixed voltage, called the *hold* voltage.
-- **GENERATING:** Emitting an envelope in progress.
-- **LEVELING:** Emitting the voltage of the *LEVEL* knob.
-- **DEFERRING:** Emitting the voltage of the *IN* port.
+- **HOLDING:**
+  Emits a fixed voltage, called the *hold* voltage.
+- **GENERATING:**
+  Generates and emits an envelope
+  according by the *DURATION, LEVEL,* and *CURVE* knobs.
+- **LEVELING:**
+  Emits the voltage of the *LEVEL* knob.
+- **DEFERRING:**
+  Emits the voltage of the *IN* port.
+  That is, Stage *defers* to its input.
 
-On starting, Stage sets the *hold* voltage to 0.0 volts and enters the *HOLDING* state.
+When Stage starts, it sets its *hold* voltage to 0.0 volts and begins *HOLDING.*
 
 ### Holding
 
@@ -89,12 +97,12 @@ When *GENERATING:*
   over a duration set by the *DURATION* knob.
 - Changes at the *DURATION, SHAPE,* and *LEVEL* knobs
   affect the envelope as it progresses.
-- If the *TRIG* port is triggered,
-  Stage restarts the envelope at the current *IN* voltage
-  and continues *GENERATING.*
 - If the envelope reaches its end,
   Stage emits a pulse at its *EOC* (End of Cycle) port
   and begins *LEVELING.*
+- If the *TRIG* port is triggered,
+  Stage restarts the envelope at the current *IN* voltage
+  and continues *GENERATING.*
 - If the *DEFER* gate goes high,
   Stage terminates the envelope
   and begins *DEFERRING.*
@@ -116,8 +124,8 @@ When *LEVELING:*
 When *DEFERRING:*
 
 - Stage emits the voltage at its *IN* port.
-- The *TRIG* is ignored.
-- The values of all knobs are ignored.
+- The *TRIG* port is ignored.
+- All knobs are ignored.
 - If the *DEFER* gate goes low,
   Stage sets its *hold* voltage to the current *IN* port voltage
   and begins *HOLDING.*
