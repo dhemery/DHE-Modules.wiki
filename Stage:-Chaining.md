@@ -81,7 +81,8 @@ that starts a cascade of events:
   starting with the value at its *IN* port.
 - And the cycle repeats…
 
-**The Feedback Loop.**
+## The Feedback Loop
+
 Note that because we connected stage 4's *OUT* port
 to stage 1's *IN* port,
 each cycle after the first will start
