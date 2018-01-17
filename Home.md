@@ -1,4 +1,4 @@
-Welcome to the DHE-Modules wiki!
+Welcome to the *DHE-Modules* wiki!
 
 Currently we have one module:
 
