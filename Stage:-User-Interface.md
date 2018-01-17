@@ -1,4 +1,4 @@
-![Stage GUI Panel](../images/stage-blank.png)
+![Stage GUI Panel](/images/stage-blank.png)
 
 ## Knobs
 
