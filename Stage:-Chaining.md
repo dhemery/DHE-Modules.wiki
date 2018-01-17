@@ -2,7 +2,7 @@ Stage modules can be chained to create multi-stage envelopes.
 
 ![A four-stage envelope chain](images/stage-chained.png)
 
-To wire up a multi-stage output:
+## Wiring a Multi-Stage Output
 
 - Connect a trigger input to the first stage's *TRIG* port.
 - Connect each stage's *OUT* port
@@ -17,14 +17,18 @@ To wire up a multi-stage output:
 - Optionally connect the final stage's *OUT* port
   to the first stage's *IN* port.
 
+## In the Beginning…
+
 At the start, before the first stage is triggered,
 each module sends 0 volts to its output.
 At this point, the only one that matters
 is the final stage.
-It's output is 0 volts.
+Its output is 0 volts.
+
+## The Cascade of Events…
 
 When stage 1 receives a trigger,
-that starts a series of events:
+that starts a cascade of events:
 
 - Stage 1 begins an envelope stage.
   Because its *IN* port is receiving 0 volts from the final stage,
