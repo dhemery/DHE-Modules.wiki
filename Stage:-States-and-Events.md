@@ -2,14 +2,14 @@ At any time,
 Stage can be one of four states,
 each defined by what it emits at the *OUT* port:
 
-- **HOLDING:**
+- **[HOLDING](#holding):**
   Emits a fixed voltage, called the *hold* voltage.
-- **GENERATING:**
+- **[GENERATING](#generating):**
   Generates and emits an envelope
   according by the *DURATION, LEVEL,* and *CURVE* knobs.
-- **LEVELING:**
+- **[LEVELING](#leveling):**
   Emits the voltage of the *LEVEL* knob.
-- **DEFERRING:**
+- **[DEFERRING](#deferring):**
   Emits the voltage of the *IN* port.
   That is, Stage *defers* to its input.
 
