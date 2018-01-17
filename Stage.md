@@ -8,7 +8,7 @@ Stage generates a CV signal that changes over time.
 The envelope progresses
 from Stage's input voltage
 to the target voltage,
-then holds the target voltage.
+then ends.
 
 - **Chainable.**
 Stage modules can be combined
@@ -22,11 +22,11 @@ from exponential to linear to logarithmic.
 
 ### Knobs
 
-- **DURATION** determines the duration of the envelope.
+- **DURATION** sets the duration of the envelope.
   The range is 0.002417 to 10 seconds, with a 1 second duration at the center position.
-- **LEVEL** determines the envelope's ending voltage.
+- **LEVEL** sets the envelope's ending voltage.
   The range is 0 to 10 volts.
-- **SHAPE** determines the shape of the envelope.
+- **SHAPE** sets the shape of the envelope.
   The center position produces a linear shape.
   Counterclockwise positions produce logarithmic shapes.
   Clockwise positions produce exponential shapes.
@@ -34,10 +34,10 @@ from exponential to linear to logarithmic.
 ### Input Ports
 
 - **IN (voltage):**
-  An incoming voltage signal.
+  An incoming CV signal.
 - **TRIG (trigger):**
-  A *TRIG* pulse initiates the envelope,
-  beginning with the voltage currently at the *IN* port.
+  A *TRIG* pulse starts the envelope,
+  beginning with the current *IN* port voltage.
 - **DEFER (gate):**
   When the *DEFER* gate is high,
   Stage defers to its input
@@ -54,6 +54,9 @@ from exponential to linear to logarithmic.
   Indicates that this Stage is either
   generating an unfinished envelope
   or deferring to its input.
+
+For a more detailed explanation of these knobs and ports,
+see [[Stage: States and Events]].
 
 ## States and Events
 
