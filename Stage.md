@@ -11,7 +11,7 @@ to the target voltage,
 then ends.
 
 - **Chainable.**
-Stage modules can be combined
+Stage modules can be linked together in chains
 to produce [[multi-stage envelopes|Stage: Chaining]].
 
 - **Shape Control.**
