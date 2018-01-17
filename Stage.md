@@ -116,44 +116,8 @@ When *LEVELING:*
 When *DEFERRING:*
 
 - Stage emits the voltage at its *IN* port.
-- Triggers at the *TRIG* port are ignored.
+- The *TRIG* is ignored.
 - The values of all knobs are ignored.
-
-- In *Holding* state:
-  - 
-  It remains in this state
-  until either *TRIG* is triggered
-  or *DEFER* goes high.
-- When *DEFER* transitions from low to high:
-  - Any envelope in progress is immediately stopped.
-- When *DEFER* is high:
-  - The voltage on the *IN* port
-    is sent to the *OUT* port,
-    regardless of other settings or inputs.
-  - Incoming triggers have no effect.
-- When *DEFER* is low, an incoming *TRIG* pulse:
-  - Interrupts any envelop in progress.
-  - Begins generating a new envelope,
-    starting with the voltage at the *IN* port.
-- When *DEFER* transitions from high to low:
-  - Stage captures the *IN* voltage
-    and outputs it.
-
-## Usage Notes
-
-When the envelope stage ends,
-*Stage* sends an *End of Cycle* pulse.
-at its *EOC* port.
-
-When *Stage* is not generating an envelope,
-it emits the target level.
-
-Note that,
-unless the contour is interrupted
-by the *Defer* gate,
-the duration of the contour depends entirely on the *Rate* knob.
-The contour will take the entire duration,
-regardless of the input and target levels.
-If *Stage* is triggered
-at a moment when the input is exactly the same as the target value,
-the contour will be a flat line.
+- If the *DEFER* gate goes low,
+  Stage sets its *hold* voltage to the current *IN* port voltage
+  and begins *HOLDING.*
