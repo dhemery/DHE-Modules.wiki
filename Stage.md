@@ -2,16 +2,16 @@
 
 - **Envelope Generator.**
 When triggered,
-*Stage* generates a CV signal that changes over time.
+Stage generates a CV signal that changes over time.
 
 - **Single-Stage.**
 The envelope progresses
-from *Stage's* input voltage
+from Stage's input voltage
 to the target voltage,
 then holds the target voltage.
 
 - **Chainable.**
-*Stage* modules can be combined
+Stage modules can be combined
 to produce multi-stage envelopes.
 
 - **Shape Control.**
@@ -40,25 +40,85 @@ from exponential to linear to logarithmic.
   beginning with the voltage currently at the *IN* port.
 - **DEFER (gate):**
   When the *DEFER* gate is high,
-  *Stage* defers to its input
+  Stage defers to its input
   by emitting the voltage at the *IN* port,
   regardless of other settings.
 
 ### Output Ports
 
 - **OUT (voltage):**
-  The signal produced by this *Stage.*
+  The CV signal produced by this Stage.
 - **EOC (trigger):**
-  The *EOC* port
-  emits a short pulse at the end of each envelope.
+  Emits a short pulse at the end of each envelope.
 - **ACTIVE (gate):**
-  Indicates that this *Stage* is either
-  generating an envelope
+  Indicates that this Stage is either
+  generating an unfinished envelope
   or deferring to its input.
 
-## States and Timing
+## States and Events
 
-- On starting, *Stage* sets its *holding* value to 0 volts and enters *holding* state.
+At any time, Stage can be one of four states:
+
+- **HOLDING:** Emitting a fixed voltage, called the *hold* voltage.
+- **GENERATING:** Emitting an envelope in progress.
+- **LEVELING:** Emitting the voltage of the *LEVEL* knob.
+- **DEFERRING:** Emitting the voltage of the *IN* port.
+
+On starting, Stage sets the *hold* voltage to 0.0 volts and enters the *HOLDING* state.
+
+### Holding
+
+When *HOLDING:*
+
+- Stage emits its current *hold* voltage.
+- All knobs are ignored.
+- The *IN* port is ignored.
+- If the *TRIG* port is triggered,
+  Stage begins *GENERATING,*
+  starting an envelope at the current *IN* voltage.
+- If the *DEFER* gate goes high,
+  Stage begins *DEFERRING.*
+
+### Generating
+
+When *GENERATING:*
+
+- *Stage* emits an envelope
+  that approaches the voltage set by the *LEVEL* knob,
+  along a shape set by the *SHAPE* knob,
+  over a duration set by the *DURATION* knob.
+- Changes at the *DURATION, SHAPE,* and *LEVEL* knobs
+  affect the envelope as it progresses.
+- If the *TRIG* port is triggered,
+  Stage restarts the envelope at the current *IN* voltage
+  and continues *GENERATING.*
+- If the envelope reaches its end,
+  Stage emits a pulse at its *EOC* (End of Cycle) port
+  and begins *LEVELING.*
+- If the *DEFER* gate goes high,
+  Stage terminates the envelope
+  and begins *DEFERRING.*
+  No *EOC* pulse is emitted.
+
+### Leveling
+
+When *LEVELING:*
+
+- Stage emits the value of the *LEVEL* knob.
+- If the *TRIG* port is triggered,
+  Stage begins *GENERATING,*
+  starting an envelope at the current *IN* voltage.
+- If the *DEFER* gate goes high,
+  Stage begins *DEFERRING.*
+
+### Deferring
+
+When *DEFERRING:*
+
+- Stage emits the voltage at its *IN* port.
+- Triggers at the *TRIG* port are ignored.
+- The values of all knobs are ignored.
+
 - In *Holding* state:
   - 
   It remains in this state
@@ -66,20 +126,18 @@ from exponential to linear to logarithmic.
   or *DEFER* goes high.
 - When *DEFER* transitions from low to high:
   - Any envelope in progress is immediately stopped.
-- While *DEFER* is high:
+- When *DEFER* is high:
   - The voltage on the *IN* port
     is sent to the *OUT* port,
     regardless of other settings or inputs.
   - Incoming triggers have no effect.
-- While *DEFER* is low, an incoming *TRIG* pulse:
+- When *DEFER* is low, an incoming *TRIG* pulse:
   - Interrupts any envelop in progress.
-  - Initiates a new envelope,
+  - Begins generating a new envelope,
     starting with the voltage at the *IN* port.
 - When *DEFER* transitions from high to low:
-  - The the envelope remains inactive until retriggered.
-  - *Stage* outputs and *Stage* will output
-  whatever value was on the *IN* port
-  at the time *DEFER* went low.
+  - Stage captures the *IN* voltage
+    and outputs it.
 
 ## Usage Notes
 
