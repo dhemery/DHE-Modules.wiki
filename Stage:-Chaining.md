@@ -1,8 +1,6 @@
 Stage modules can be chained to create multi-stage envelopes.
 
-![A four-stage envelope chain](images/stage-chained.png)
-
-## Wiring a Multi-Stage Output
+## Wiring a Multi-Stage Envelope
 
 - Connect a trigger input to the first stage's *TRIG* port.
 - Connect each stage's *OUT* port
@@ -13,9 +11,11 @@ Stage modules can be chained to create multi-stage envelopes.
   to the following stage's *DEFER* port.
 - Connect the final stage's *OUT* port
   to the destination for the envelope.
-  In this image, the final stage is connected to the Scope.
 - Optionally connect the final stage's *OUT* port
   to the first stage's *IN* port.
+
+The chain looks like this:
+![A four-stage envelope chain](images/stage-chained.png)
 
 ## In the Beginning…
 
