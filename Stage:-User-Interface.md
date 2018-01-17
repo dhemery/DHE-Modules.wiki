@@ -1,3 +1,5 @@
+![Stage GUI Panel](https://raw.githubusercontent.com/wiki/dhemery/DHE-Modules/images/stage-blank.png)
+
 ## Knobs
 
 - **DURATION** sets the duration of the envelope.
