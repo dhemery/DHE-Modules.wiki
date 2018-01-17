@@ -1,4 +1,4 @@
-![Stage GUI Panel](https://raw.githubusercontent.com/wiki/dhemery/DHE-Modules/images/stage-blank.png)
+![Stage GUI Panel](../images/stage-blank.png)
 
 ## Knobs
 
