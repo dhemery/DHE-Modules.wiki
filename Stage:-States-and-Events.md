@@ -1,6 +1,6 @@
 At any time,
 Stage can be one of four states,
-each defined by what it emits at the *OUT* port:
+each defined by what it emits at its *OUT* port.
 
 - **[HOLDING](#holding):**
   Emits a fixed voltage, called the *hold* voltage.
