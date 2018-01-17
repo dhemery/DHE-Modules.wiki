@@ -12,7 +12,7 @@ then ends.
 
 - **Chainable.**
 Stage modules can be combined
-to produce multi-stage envelopes.
+to produce [[multi-stage envelopes]].
 
 - **Shape Control.**
 The shape of the envelope can be specified,
@@ -22,7 +22,7 @@ For details, see:
 
 - [[Stage: User Interface]].
   Brief descriptions of the knobs and ports.
-- [[Stage: Usage]].
+- [[Stage: Chaining]].
   Chaining Stages and other ideas.
 - [[Stage: States and Events]].
   The geeky technical stuff
