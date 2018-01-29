@@ -35,7 +35,7 @@
   Otherwise, this port emits
   either the signal at the *⇒ TRIG* (trigger in) port
   or the trigger signal produced by the *TRIG* button,
-  whichever is higher,
+  whichever is greater,
   to a maximum of 10 volts.
 - **OUT (voltage):**
   The voltage level set by the *LEVEL* knob.
