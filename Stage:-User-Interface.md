@@ -2,14 +2,14 @@
 
 ## Knobs
 
-- **LEVEL** sets the envelope's ending voltage.
+- **LEVEL** sets the ending voltage for the envelope segment.
   The range is 0 to 10 volts.
-- **SHAPE** sets the shape of the envelope.
+- **SHAPE** sets the shape of the segment.
   The center position produces a linear shape.
-  Counterclockwise positions produce logarithmic shapes.
-  Clockwise positions produce exponential shapes.
-- **DURATION** sets the duration of the envelope.
-  The range is 0.002417 to 10 seconds, with a 1 second duration at the center position.
+  Counterclockwise positions produce shapes that approach the end voltage quickly at first, then more slowly.
+  Clockwise positions produce shapes that approach the end voltage slowly at first, then more quickly.
+- **DURATION** sets the duration of the envelope segment.
+  The range is 0.001 to 10 seconds, with a 1 second duration at the center position.
 
 ## Input Ports
 
@@ -19,21 +19,21 @@
   by emitting the voltage at the *IN* port,
   regardless of other settings.
 - **TRIG (trigger):**
-  A *TRIG* pulse starts the envelope,
+  A *TRIG* pulse starts the segment,
   beginning with the current *IN* port voltage.
 - **IN (voltage):**
-  An incoming CV signal.
+  An incoming envelope signal.
 
 ## Output Ports
 
 - **ACTIVE (gate):**
   Indicates that this Stage is either
-  generating an unfinished envelope
+  generating an unfinished envelope segment
   or deferring to its input.
 - **EOC (trigger):**
-  Emits a short pulse at the end of each envelope.
+  Emits a short pulse each time this Stage completes a segment.
 - **OUT (voltage):**
-  The CV signal produced by this Stage.
+  The envelope signal produced by this Stage.
 
 For a more detailed explanation of these knobs and ports,
 see [[Stage: States and Events]].
