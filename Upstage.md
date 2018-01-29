@@ -49,7 +49,7 @@ Use Upstage's *LEVEL* knob and *OUT* port
 to generate the starting voltage for a Stage.
 
 **Manually Triggering an Envelope.**
-Use the *TRIG* button to
+Use the *TRIG* button
 to trigger a Stage.
 
 **Self-Sustaining Loop.**
