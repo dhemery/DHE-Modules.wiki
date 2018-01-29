@@ -1,4 +1,4 @@
-![Stage and Upstage GUI Panel](images/stage-chain.png)
+![Stage and Upstage GUI Panel](images/upstage-chain.png)
 
 ## Knobs
 
