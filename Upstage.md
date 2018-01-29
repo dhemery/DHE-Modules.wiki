@@ -12,7 +12,7 @@
 - **TRIG (button):**
   Unless Upstage is waiting,
   pressing the *TRIG* button
-  sends a 10 volt signal
+  sends 10 volts
   to the *TRIG ⇒* (trigger out) port.
 
 ## Input Ports
