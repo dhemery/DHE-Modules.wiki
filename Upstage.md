@@ -1,4 +1,4 @@
-![Stage and Upstage GUI Panel](images/upstage-chain.png)
+![Stage and Upstage GUI Panel](images/loop-continue.png)
 
 ## Upstage User Interface
 
