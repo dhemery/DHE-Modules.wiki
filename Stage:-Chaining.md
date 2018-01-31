@@ -15,7 +15,7 @@ Stage modules can be chained to create multi-stage envelopes.
   to the first stage's *IN* port.
 
 The chain looks like this:
-![A four-stage envelope chain](images/stage-chained.png)
+![A four-stage envelope chain](images/chain.png)
 
 ## In the Beginning…
 
