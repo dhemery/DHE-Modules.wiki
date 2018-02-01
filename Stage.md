@@ -1,5 +1,12 @@
 **Stage** is a chainable, single-stage envelope generator with shape control.
 
+See:
+- [Stage User Interface](#stage-user-interface)
+- [Technical Details: States and Events](#technical-details:-states-and-events)
+- Usage Guide: How to build [[Multi-Stage Envelopes]]
+
+![Stage](images/stage.png)
+
 ## Stage User Interface
 
 ### Knobs

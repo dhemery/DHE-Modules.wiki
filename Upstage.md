@@ -1,4 +1,10 @@
-![Stage and Upstage GUI Panel](images/upstage.png)
+**Upstage** offers controls to enhance a chain of Stage modules.
+
+See:
+- [Upstage User Interface](#upstage-user-interface)
+- Usage Guide: How to build [[Multi-Stage Envelopes]]
+
+![Upstage](images/upstage.png)
 
 ## Upstage User Interface
 
@@ -41,7 +47,3 @@
   to a maximum of 10 volts.
 - **OUT (voltage):**
   The voltage level set by the *LEVEL* knob.
-
-## Using Upstage
-
-TBD
