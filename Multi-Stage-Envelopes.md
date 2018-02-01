@@ -15,7 +15,7 @@ Here are some of the possibilities:
 - [Self-Retriggering Envelope](#self-retriggering-envelope):
   At the end of each envelope,
   the chain automatically triggers a new envelope.
-- [Sustaining Self-Retriggering Envelope](sustaining-self-retriggering-envelope):
+- [Sustaining Self-Retriggering Envelope](#sustaining-self-retriggering-envelope):
   A self-retriggering chain that
   starts each new envelope
   at the voltage where the previous envelope ended.
