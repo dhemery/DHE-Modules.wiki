@@ -10,12 +10,12 @@ Here are some of the possibilities:
   A retriggerable chain
   that begins each envelope
   at the current output level of the chain.
-- [Uninterruptible Envelope](#Uninterruptible Envelope):
+- [Uninterruptible Envelope](#uninterruptible-envelope):
   Completes each envelope before accepting incoming triggers.
-- [Self-Retriggering Envelope](#self-sustaining-envelope):
+- [Self-Retriggering Envelope](#self-retriggering-envelope):
   At the end of each envelope,
   the chain automatically triggers a new envelope.
-- [Sustaining Self-Retriggering Envelope](sustaining-self-sustaining-envelope):
+- [Sustaining Self-Retriggering Envelope](sustaining-self-retriggering-envelope):
   A self-retriggering chain that
   starts each new envelope
   at the voltage where the previous envelope ended.
