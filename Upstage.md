@@ -44,43 +44,4 @@
 
 ## Using Upstage
 
-**Envelope Starting Voltage.**
-Use Upstage's *LEVEL* knob and *OUT* port
-to generate the starting voltage for a Stage.
-
-**Manually Triggering an Envelope.**
-Use the *TRIG* button
-to trigger a Stage.
-
-**Self-Sustaining Loop.**
-
-- Connect Upstage's *TRIG ⇒* (trigger out) port to a Stage's *TRIG* input port.
-- Optionally connect more Stages to form a chain.
-- Connect the final Stage's *EOC* (end of cycle) output port
-  to Upstage's *⇒ TRIG* (trigger in) port.
-- Now you can press Upstage's *TRIG* button to kickstart the chain.
-  When the final stage completes its segment,
-  Upstage will forward its *EOC* output to the first stage's *TRIG* port,
-  starting the next cycle.
-
-You can stop the loop by pressing the *WAIT* button
-and holding it until after the cycle completes.
-
-**Preventing Interruption.**
-To allow envelopes in progress to complete without interruption from incoming triggers:
-
-- Connect Upstage's *⇒ TRIG* (trigger in) port
-  to a source of triggers.
-- Connect Upstage's *TRIG ⇒* (trigger out) port to a Stage's *TRIG* input port.
-- Optionally connect more Stages to form a chain.
-- Connect the final Stage's *ACTIVE* output port
-  to Upstage's *WAIT* port.
-- Now, whenever an envelope is in progress,
-  the final Stage's *ACTIVE* port
-  causes Upstage to ignore incoming triggers.
-- When the envelope ends,
-  the final stage will lower its *ACTIVE* gate,
-  allowing Upstage to forward the next trigger
-  to the first stage.
-
-
+TBD
