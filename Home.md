@@ -7,7 +7,7 @@ Modules include:
 - [[Stage]]: A chainable, single stage envelope generator.
 - [[Upstage]]: Controls to enhance a chain of Stage modules.
 
-![An Upstage and four Stages](images/loop-continue.png)
+![Stage and Upstage](images/splash.png)
 
 With Stage and Upstage,
 you can create a wide variety
