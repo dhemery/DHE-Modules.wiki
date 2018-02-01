@@ -194,7 +194,7 @@ Here's how it works:
 ## Sustaining Self-Retriggering Envelope
 
 If you wire the output of a [self-retriggering chain](#self-retriggering-envelope)
-to Upstage's *⇒ TRIG* (trigger in) port.
+to the first Stage's *IN* port.
 each envelope after the first will begin
 at the voltage
 where the previous one left off:
