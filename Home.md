@@ -11,4 +11,5 @@ Modules include:
 
 With Stage and Upstage,
 you can create a wide variety
-of [[Multi-Stage Envelopes]].
+of [[Single-Stage Envelopes]]
+and [[Multi-Stage Envelopes]].
