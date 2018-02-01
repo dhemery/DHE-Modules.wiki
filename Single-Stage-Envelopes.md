@@ -1,7 +1,7 @@
 You can create a simple envelopes
 with one Stage module and (maybe) one Upstage module.
 
-- [Attack and Hold](#attack-hold)
+- [Attack and Hold](#attack-and-hold)
 - [Decay and Hold](#decay-and-hold)
 - [Rise/Fall and Hold](#rise-fall-and-hold)
 
