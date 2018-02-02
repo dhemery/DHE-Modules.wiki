@@ -121,7 +121,15 @@ produces an extremely steep initial slope:
 ![Extreme CCW Rising](images/extreme-ccw-rising.png)
 ![Extreme CCW Falling](images/extreme-ccw-falling.png)
 
-
+Note that even these "extreme" curves are not at the very ends of the knob's rotation.
+At the very ends of the rotation,
+the slope at either the start or the end of the stage
+is so steep that I can't get a screenshot of it.
+The scope can't display it properly.
+You can see a little of the difficulty
+in the bottom right image.
+The actual peak is at 10 volts,
+so that vertical peak should extend all the way to that grid line.
 
 ## Technical Details: States and Events
 
