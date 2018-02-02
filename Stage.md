@@ -39,6 +39,8 @@ See:
     the initial slope is very, very shallow (clockwise)
     or very, very steep (counterclockwise).
 
+    See some [example shapes](#example-shapes) below.
+
 - **DURATION** sets the duration of the envelope segment.
     The range is 0.001 to 10 seconds, with a duration of approximately 1 second at the center position.
 
