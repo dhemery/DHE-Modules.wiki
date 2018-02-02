@@ -6,6 +6,7 @@ See:
 - [Stage User Interface](#stage-user-interface)
 - How to build [[Single-Stage Envelopes]]
 - How to build [[Multi-Stage Envelopes]]
+- [Technical Details: The Shape Knob](#technical-details:-the-shape-knob)
 - [Technical Details: States and Events](#technical-details:-states-and-events)
 
 ## Stage User Interface
@@ -16,6 +17,7 @@ See:
   The range is 0 to 10 volts.
 
 - **SHAPE** sets the shape of the segment.
+  See [Technical Details: The Shape Knob](#technical-details:-the-shape-knob).
 
     The center position produces a *linear* stage.
 
@@ -25,10 +27,13 @@ See:
     Turning the knob clockwise
     *decreases* the initial slope of the envelope stage,
     yielding a shape similar to an exponential decay curve.
-
     Turning the knob counterclockwise
     *increases* the initial slope of the envelope stage,
     yielding a shape similar to a logarithmic decay curve.
+
+    If that seems backward to you,
+    think of the knob as pushing the steep part of the curve
+    left or right.
 
     At extreme positions,
     the initial slope is very, very shallow (clockwise)
@@ -70,6 +75,51 @@ Stage will send out four million volts.
 
 - **OUT (voltage):**
   The envelope signal produced by this Stage.
+
+## Technical Details: The Shape Knob
+
+Stage applies this *sigmoid curve function*
+to shape its envelope stages:
+
+![Sigmoid Curve](images/sigmoid.png)
+
+where *x* is the current phase of an underlying sawtooth oscillator,
+and *k* is the curvature,
+determined (in a non-linear way)
+by the *SHAPE* knob.
+
+In particular,
+Stage applies the upper right quadrant of the curve,
+which I discovered on the
+[Desmos.com curve exploration tool](https://www.desmos.com/calculator/aksjkh9das).
+
+### Example Shapes
+
+Turning the *SHAPE* knob moderately clockwise
+produces a moderately shallow initial slope:
+
+![CW Rising](images/cw-rising.png)
+![CW Falling](images/cw-falling.png)
+
+Turning the *SHAPE* knob moderately counterclockwise
+produces a moderately steep initial slope:
+
+![CCW Rising](images/ccw-rising.png)
+![CCW Falling](images/ccw-falling.png)
+
+Turning the *SHAPE* knob extremely clockwise
+produces an extremely shallow initial slope:
+
+![Extreme CW Rising](images/extreme-cw-rising.png)
+![Extreme CW Falling](images/extreme-cw-falling.png)
+
+Turning the *SHAPE* knob extremely counterclockwise
+produces an extremely steep initial slope:
+
+![Extreme CCW Rising](images/extreme-ccw-rising.png)
+![Extreme CCW Falling](images/extreme-ccw-falling.png)
+
+
 
 ## Technical Details: States and Events
 
