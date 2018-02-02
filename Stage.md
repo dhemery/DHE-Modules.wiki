@@ -24,10 +24,11 @@ See:
 
     Turning the knob clockwise
     *decreases* the initial slope of the envelope stage,
-    yielding a shape similar to an exponential curve.
+    yielding a shape similar to an exponential decay curve.
+
     Turning the knob counterclockwise
-    *increases* the initial slope of the envelope state,
-    yielding a shape similar to a logarithmic curve.
+    *increases* the initial slope of the envelope stage,
+    yielding a shape similar to a logarithmic decay curve.
 
     At extreme positions,
     the initial slope is very, very shallow (clockwise)
