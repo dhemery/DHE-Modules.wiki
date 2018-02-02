@@ -3,7 +3,7 @@
 See:
 - [Stage User Interface](#stage-user-interface)
 - [Technical Details: States and Events](#technical-details:-states-and-events)
-- Usage Guide: How to build [[Multi-Stage Envelopes]]
+- Usage Guide: How to build [[Single-Stage Envelopes]] and [[Multi-Stage Envelopes]]
 
 ![Stage](images/stage.png)
 
