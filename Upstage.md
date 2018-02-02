@@ -2,48 +2,69 @@
 
 See:
 - [Upstage User Interface](#upstage-user-interface)
-- Usage Guide: How to build [[Single-Stage Envelopes]] and [[Multi-Stage Envelopes]]
-
-![Upstage](images/upstage.png)
+- How to build [[Single-Stage Envelopes]]
+- How to build [[Multi-Stage Envelopes]]
 
 ## Upstage User Interface
 
-### Knobs and Buttons
+<img style="padding-left: 10px" align="right" src="images/upstage.png">
+
+### Level
+
+Use these controls to supply a desired starting voltage
+to a chain of Stage modules.
 
 - **LEVEL (voltage):**
-  Sets Upstage's output voltage.
-  The range is 0 to 10 volts.
-- **WAIT (button):**
-  While the *WAIT* button is pressed,
-  Upstage is waiting
-  and does not send triggers.
-- **TRIG (button):**
-  Unless Upstage is waiting,
-  pressing the *TRIG* button
-  sends 10 volts
-  to the *TRIG ⇒* (trigger out) port.
+Upstage's unmodulated *OUT* voltage.
+The range is 0 to 10 volts.
 
-### Input Ports
+- **CV (level)**
+A CV signal added to the *LEVEL* voltage
+to produce the *OUT* voltage.
 
-- **WAIT (gate):**
-  While the *WAIT* gate is high,
-  Upstage is waiting
-  and does not send triggers.
+- **OUT (voltage):**
+The sum of the *LEVEL* voltage
+and the *CV* signal,
+limited to the range 0–10 volts.
+
+### Triggers
+
+Use these controls to insert a manual trigger
+into a stream of triggers from some other source.
+
+Note that these controls have no effect
+when Upstage is in [Waiting Mode](#waiting-mode).
+
 - **⇒ TRIG (trigger in):**
-  An incoming trigger signal.
-  Unless Upstage is waiting,
-  it forwards this signal to the *TRIG ⇒*
-  (trigger out) port.
+An incoming trigger signal.
+Upstage forwards this signal to the *TRIG ⇒*
+(trigger out) port.
 
-### Output Ports
+- **TRIG (button):**
+While the *TRIG* button is pressed,
+Upstage sends 10 volts
+to the *TRIG ⇒* (trigger out) port.
 
 - **TRIG ⇒ (trigger out):**
-  If Upstage is waiting,
-  this port emits 10 volts.
-  Otherwise, this port emits
-  either the signal at the *⇒ TRIG* (trigger in) port
-  or the trigger signal produced by the *TRIG* button,
-  whichever is greater,
-  to a maximum of 10 volts.
-- **OUT (voltage):**
-  The voltage level set by the *LEVEL* knob.
+Emits either the signal at the *⇒ TRIG* (trigger in) port
+or the trigger signal produced by the *TRIG* button,
+whichever is greater,
+to a maximum of 10 volts.
+
+### Waiting Mode
+
+Use these controls to suppress triggers temporarily.
+
+- **WAIT (gate):**
+While the *WAIT* gate is high,
+Upstage is in *Waiting* mode.
+
+- **WAIT (button):**
+While the *WAIT* button is pressed,
+Upstage is in *Waiting* mode.
+
+When Upstage is in *Waiting Mode*,
+it sends 0 volts to *TRIG ⇒* (trigger out)
+regardless of the state of
+the *⇒ TRIG* (trigger in) port
+and the *TRIG* button.

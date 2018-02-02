@@ -6,11 +6,11 @@ See:
 - How to build [[Multi-Stage Envelopes]]
 - [Technical Details: States and Events](#technical-details:-states-and-events)
 
-![Stage](images/stage.png)
-
 ## Stage User Interface
 
 ### Knobs
+
+<img style="padding-left: 10px" align="right" src="images/stage.png">
 
 - **LEVEL** sets the ending voltage for the envelope segment.
   The range is 0 to 10 volts.
