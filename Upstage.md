@@ -2,7 +2,7 @@
 
 See:
 - [Upstage User Interface](#upstage-user-interface)
-- Usage Guide: How to build [[Multi-Stage Envelopes]] and [[Single-Stage Envelopes]]
+- Usage Guide: How to build [[Single-Stage Envelopes]] and [[Multi-Stage Envelopes]]
 
 ![Upstage](images/upstage.png)
 
