@@ -18,7 +18,7 @@ to a chain of Stage modules.
 Upstage's unmodulated *OUT* voltage.
 The range is 0 to 10 volts.
 
-- **CV (level)**
+- **CV (level):**
 A CV signal added to the *LEVEL* voltage
 to produce the *OUT* voltage.
 
