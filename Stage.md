@@ -129,7 +129,8 @@ The scope can't display it properly.
 You can see a little of the difficulty
 in the bottom right image.
 The actual peak is at 10 volts,
-so that vertical peak should extend all the way to that grid line.
+like the highest value in all of these images,
+but the scope shows it peaking at approximately 8 volts.
 
 ## Technical Details: States and Events
 
