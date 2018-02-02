@@ -78,7 +78,7 @@ Stage will send out four million volts.
 
 ## Technical Details: The Shape Knob
 
-Stage applies this *sigmoid curve function*
+Stage applies this *normalized, tunable sigmoid curve function*
 to shape its envelope stages:
 
 ![Sigmoid Curve](images/sigmoid.png)
@@ -89,9 +89,9 @@ determined (in a non-linear way)
 by the *SHAPE* knob.
 
 In particular,
-Stage applies the upper right quadrant of the curve,
-which I discovered on the
-[Desmos.com curve exploration tool](https://www.desmos.com/calculator/aksjkh9das).
+Stage applies the upper right quadrant of the sigmoid curve,
+which I discovered on the delightful and useful
+[Desmos.com graphing calculator](https://www.desmos.com/calculator/aksjkh9das).
 
 ### Example Shapes
 
