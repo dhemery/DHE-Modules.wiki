@@ -2,8 +2,9 @@
 
 See:
 - [Stage User Interface](#stage-user-interface)
+- How to build [[Single-Stage Envelopes]]
+- How to build [[Multi-Stage Envelopes]]
 - [Technical Details: States and Events](#technical-details:-states-and-events)
-- Usage Guide: How to build [[Single-Stage Envelopes]] and [[Multi-Stage Envelopes]]
 
 ![Stage](images/stage.png)
 
@@ -13,12 +14,25 @@ See:
 
 - **LEVEL** sets the ending voltage for the envelope segment.
   The range is 0 to 10 volts.
+
 - **SHAPE** sets the shape of the segment.
-  The center position produces a linear shape.
-  Counterclockwise positions produce shapes that approach the end voltage quickly at first, then more slowly.
-  Clockwise positions produce shapes that approach the end voltage slowly at first, then more quickly.
+
+    The center position produces a *linear* stage.
+
+    *Clockwise* and *counterclockwise* positions
+    produce stages with curved shapes.
+
+    Turning the knob clockwise
+    *decreases* the initial slope of the curve.
+    Turning the knob counterclockwise
+    *increases* the initial slope of the curve.
+
+    At extreme positions,
+    the initial slope is very, very shallow (clockwise)
+    or very, very steep (counterclockwise).
+
 - **DURATION** sets the duration of the envelope segment.
-  The range is 0.001 to 10 seconds, with a 1 second duration at the center position.
+    The range is 0.001 to 10 seconds, with a duration of approximately 1 second at the center position.
 
 ### Input Ports
 
@@ -27,11 +41,19 @@ See:
   Stage defers to its input
   by emitting the voltage at the *IN* port,
   regardless of other settings.
+
 - **TRIG (trigger):**
   A *TRIG* pulse starts the segment,
   beginning with the current *IN* port voltage.
+
 - **IN (voltage):**
   An incoming envelope signal.
+
+  As of v0.5.0 beta 4,
+Stage does not limit the *IN* signal in any way.
+If you send in four million volts,
+Stage will send out four million volts.
+(And yet the parrot will not VOOM.)
 
 ### Output Ports
 
@@ -39,8 +61,10 @@ See:
   Indicates that this Stage is either
   generating an unfinished envelope segment
   or deferring to its input.
+
 - **EOC (trigger):**
-  Emits a short pulse each time this Stage completes a segment.
+  Emits a short 10 volt pulse each time this Stage completes a segment.
+
 - **OUT (voltage):**
   The envelope signal produced by this Stage.
 
