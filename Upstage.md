@@ -1,3 +1,5 @@
+<img style="padding-left: 10px" align="right" src="images/upstage.png">
+
 **Upstage** offers controls to enhance a chain of Stage modules.
 
 See:
@@ -6,8 +8,6 @@ See:
 - How to build [[Multi-Stage Envelopes]]
 
 ## Upstage User Interface
-
-<img style="padding-left: 10px" align="right" src="images/upstage.png">
 
 ### Level
 

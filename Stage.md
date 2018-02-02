@@ -1,3 +1,5 @@
+<img style="padding-left: 10px" align="right" src="images/stage.png">
+
 **Stage** is a chainable, single-stage envelope generator with shape control.
 
 See:
@@ -9,8 +11,6 @@ See:
 ## Stage User Interface
 
 ### Knobs
-
-<img style="padding-left: 10px" align="right" src="images/stage.png">
 
 - **LEVEL** sets the ending voltage for the envelope segment.
   The range is 0 to 10 volts.
