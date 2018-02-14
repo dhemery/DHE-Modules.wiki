@@ -1,4 +1,4 @@
-# DHE Modules VCV Rack Plugin Wiki
+# DHE Modules for VCV Rack
 
 VCV rack modules from Dale Emery.
 
