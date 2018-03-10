@@ -15,7 +15,7 @@ Here are some of the possibilities:
 - [Self-Retriggering Envelope](#self-retriggering-envelope):
   At the end of each envelope,
   the chain automatically triggers a new envelope.
-- [Sustaining Self-Retriggering Envelope](#sustaining-self-retriggering-envelope):
+- [Continuing Self-Retriggering Envelope](#continuing-self-retriggering-envelope):
   A self-retriggering chain that
   starts each new envelope
   at the voltage where the previous envelope ended.
@@ -114,7 +114,7 @@ The green arrow indicates where a new trigger arrives.
 The chain starts a new envelope,
 interrupting the one already in progress.
 
-## Sustaining Envelope
+## Continuing Envelope
 
 If you wire the output of the final stage
 to the input of the first stage,
@@ -122,7 +122,7 @@ each envelope after the first will begin
 at the voltage
 where the previous one left off:
 
-![Sustaining Envelope](images/v0.6/continuing.png)
+![Continuing Envelope](images/v0.6/continuing.png)
 
 ## Uninterruptible Envelope
 
@@ -191,12 +191,12 @@ Here's how it works:
   from the final stage,
   and stops the cascade.
 
-## Sustaining Self-Retriggering Envelope
+## Continuing Self-Retriggering Envelope
 
 If you wire the output of a [self-retriggering chain](#self-retriggering-envelope)
-to the first Stage's *IN* port.
+to the Booster Stage's *IN* port.
 each envelope after the first will begin
 at the voltage
 where the previous one left off:
 
-![Sustaining Self-Retriggering Envelope](images/v0.6/continuing-self-retriggering.png)
+![Continuing Self-Retriggering Envelope](images/v0.6/continuing-self-retriggering.png)
