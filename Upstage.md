@@ -39,18 +39,18 @@ into a stream of triggers from some other source.
 Note that these controls have no effect
 when Upstage is in [Waiting Mode](#waiting-mode).
 
-- **⇒ TRIG (trigger in):**
+- ** TRIG (trigger in):**
 An incoming trigger signal.
-Upstage forwards this signal to the *TRIG ⇒*
+Upstage forwards this signal to the *TRIG*
 (trigger out) port.
 
 - **TRIG (button):**
 While the *TRIG* button is pressed,
 Upstage sends 10 volts
-to the *TRIG ⇒* (trigger out) port.
+to the *TRIG* (trigger out) port.
 
-- **TRIG ⇒ (trigger out):**
-Emits either the signal at the *⇒ TRIG* (trigger in) port
+- **TRIG (trigger out):**
+Emits either the signal at the *TRIG* (trigger in) port
 or the trigger signal produced by the *TRIG* button,
 whichever is greater,
 to a maximum of 10 volts.
