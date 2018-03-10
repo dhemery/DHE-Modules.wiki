@@ -6,19 +6,11 @@ Here are some of the possibilities:
 - [Basic Multi-Stage Envelope](#basic-multi-stage-envelope):
   Begins each envelope at 0 volts,
   and [retriggers](#retriggerable) if a new *TRIG* arrives while the envelope is in progress.
-- [Continuing Envelope](#continuing-envelope)
-  A retriggerable chain
-  that begins each envelope
-  at the current output level of the chain.
 - [Uninterruptible Envelope](#uninterruptible-envelope):
   Completes each envelope before accepting incoming triggers.
 - [Self-Retriggering Envelope](#self-retriggering-envelope):
   At the end of each envelope,
   the chain automatically triggers a new envelope.
-- [Continuing Self-Retriggering Envelope](#continuing-self-retriggering-envelope):
-  A self-retriggering chain that
-  starts each new envelope
-  at the voltage where the previous envelope ended.
 
 ## Basic Multi-Stage Envelope
 
@@ -114,8 +106,7 @@ The green arrow indicates where a new trigger arrives.
 The chain starts a new envelope,
 interrupting the one already in progress.
 
-## Continuing Envelope
-
+**Variation:**
 If you wire the output of the final stage
 to the input of the first stage,
 each envelope after the first will begin
@@ -191,8 +182,7 @@ Here's how it works:
   from the final stage,
   and stops the cascade.
 
-## Continuing Self-Retriggering Envelope
-
+**Variation:**
 If you wire the output of a [self-retriggering chain](#self-retriggering-envelope)
 to the Booster Stage's *IN* port.
 each envelope after the first will begin
