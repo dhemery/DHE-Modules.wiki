@@ -1,4 +1,4 @@
-<img style="padding-left: 10px" align="right" src="images/upstage.png">
+<img style="padding-left: 10px" align="right" src="images/v0.6/upstage.png">
 
 **Upstage** offers controls to enhance a chain of Stage modules.
 
