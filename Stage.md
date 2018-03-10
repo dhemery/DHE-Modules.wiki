@@ -1,4 +1,4 @@
-<img style="padding-left: 10px" align="right" src="images/stage.png">
+<img style="padding-left: 10px" align="right" src="images/v0.6/stage.png">
 
 **Stage** is a chainable, single-stage envelope generator with shape control.
 
