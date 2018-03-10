@@ -199,4 +199,4 @@ each envelope after the first will begin
 at the voltage
 where the previous one left off:
 
-![Sustaining Self-Retriggering Envelope](images/sustaining-self-retriggering.png)
+![Sustaining Self-Retriggering Envelope](images/v0.6/sustaining-self-retriggering.png)
