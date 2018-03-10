@@ -39,7 +39,7 @@ into a stream of triggers from some other source.
 Note that these controls have no effect
 when Upstage is in [Waiting Mode](#waiting-mode).
 
-- ** TRIG (trigger in):**
+- **TRIG (trigger in):**
 An incoming trigger signal.
 Upstage forwards this signal to the *TRIG*
 (trigger out) port.
@@ -68,7 +68,7 @@ While the *WAIT* button is pressed,
 Upstage is in *Waiting* mode.
 
 When Upstage is in *Waiting Mode*,
-it sends 0 volts to *TRIG ⇒* (trigger out)
+it sends 0 volts to *TRIG* (trigger out)
 regardless of the state of
-the *⇒ TRIG* (trigger in) port
+the *TRIG* (trigger in) port
 and the *TRIG* button.
