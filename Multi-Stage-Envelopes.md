@@ -35,7 +35,7 @@ To build a basic multi-stage envelope:
   to the destination for the envelope.
 
 The chain looks like this:
-![A basic chain](images/basic-chain.png)
+![A basic chain](images/v0.6/basic-chain.png)
 
 This configuration begins each envelope at 0 volts,
 and [retriggers](#retriggerable) if a new *TRIG* arrives while the envelope is in progress.
@@ -108,7 +108,7 @@ that starts a cascade of events:
 
 Note that a basic chain is *retriggerable*:
 
-![A basic chain is retriggerable](images/retriggerable.png)
+![A basic chain is retriggerable](images/v0.6/retriggerable.png)
 
 The green arrow indicates where a new trigger arrives.
 The chain starts a new envelope,
@@ -122,7 +122,7 @@ each envelope after the first will begin
 at the voltage
 where the previous one left off:
 
-![Sustaining Envelope](images/sustaining.png)
+![Sustaining Envelope](images/v0.6/sustaining.png)
 
 ## Uninterruptible Envelope
 
