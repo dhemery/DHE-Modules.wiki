@@ -4,21 +4,20 @@ to create multi-stage envelopes.
 Here are some of the possibilities:
 
 - [Basic Multi-Stage Envelope](#basic-multi-stage-envelope):
-  Generate a multi-stage envelope that starts at 0 volts,
-  and retriggers if a new *TRIG* arrives while the envelope is in progress.
+  Create a multi-stage envelope.
 - [Preventing Retriggers](#preventing-retriggers):
-  Create an envelope that ignores triggers
+  Create an envelope that ignores new triggers
   while it is in progress.
-- [Self-Retriggering Envelope](#self-retriggering-envelope):
+- [Self-Retriggering](#self-retriggering):
   Create a multi-stage envelope that
   automatically retriggers itself
-  when the last stage ends.
+  when its last stage ends.
 
 ## Basic Multi-Stage Envelope
 
 To build a basic multi-stage envelope:
 
-- Connect a trigger input to the first stage's *TRIG* port.
+- Connect a trigger source to the first stage's *TRIG* port.
 - Connect each stage's *OUT* port
   to the following stage's *IN* port.
 - Connect each stage's *EOC* port
@@ -32,7 +31,7 @@ The chain looks like this:
 ![A basic chain](images/v0.6/basic-chain.png)
 
 This configuration begins each envelope at 0 volts,
-and [retriggers](#retriggerable) if a new *TRIG* arrives while the envelope is in progress.
+and retriggers if a new *TRIG* arrives while the envelope is in progress.
 
 Let's step through the details.
 
@@ -145,15 +144,13 @@ this configuration will often leave a gap
 between the end of one envelope (red arrow)
 and the start of the next (green arrow).
 
-## Self-Retriggering Envelope
+## Self-Retriggering
 
-To create a self-retriggering chain:
+To generate a self-retriggering envelope:
 
-- Add an [[Upstage]] module.
-- Connect Upstage's  *TRIG* (trigger out) port
-  to the first Stage's *TRIG* port.
+- Use a [[Booster Stage]] as the first module in the chain.
 - Connect the final Stage's *EOC* port
-  to Upstage's *TRIG* (trigger in) port.
+  to Booster Stage's *TRIG* port.
 
 The self-retriggering chain looks like this:
 
@@ -162,25 +159,41 @@ The self-retriggering chain looks like this:
 NOTE: There is no external trigger source for this chain!
 
 **To start the envelope:**
-Press Upstage's *TRIG* button.
-
-**To stop the envelope:**
-Press ***and hold*** Upstage's *WAIT* button
-until the envelope completes.
+Press Booster Stage's *TRIG* button.
 
 Here's how it works:
-- Pressing Upstage's *TRIG* button
-  triggers the first stage,
+- Pressing Booster Stage's *TRIG* button
+  triggers it to begin generating its stage,
   starting an envelope.
-- When the envelope ends (red arrow),
+- When the envelope ends
   the final Stage emits a brief pulse at its *EOC* port.
-- Upstage forwards this pulse
-  to the first stage,
-  starting the next envelope (green arrow).
-- Holding Upstage's *WAIT* button
-  tells Upstage to ignore the trigger
-  from the final stage,
-  and stops the cascade.
+- Booster Stage receives that pulse at its *TRIG* port
+  and begins generating its stage.
+
+**To stop the envelope:**
+Stopping this configuration is either weird or troublesome,
+depending on your perspective.
+Here are two methods:
+
+- Press Booster Stage's *ACTIVE* button.
+  Pressing the *ACTIVE* button
+  causes the downstream stages to defer
+  to Booster Stage.
+  Because Booster Stage is actually inactive,
+  it continues to emit whatever voltage
+  it was emitting when you released the button.
+- Press Booster Stage's *DEFER* button.
+  This puts *every* stage
+  (including Booster Stage!)
+  in DEFERRING mode.
+  And every stage emits whatever voltage
+  the final stage was emitting
+  when you pressed the button.
+
+As I said, weird. Or troublesome. Take your pick.
+If you want to be able to stop a self-retriggering envelope
+in a more controlled way,
+add an Upstage module at the start of the chain.
 
 **Variation:**
 If you wire the output of a [self-retriggering chain](#self-retriggering-envelope)
