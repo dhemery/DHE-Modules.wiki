@@ -6,7 +6,7 @@ Here are some of the possibilities:
 - [Basic Multi-Stage Envelope](#basic-multi-stage-envelope):
   Begins each envelope at 0 volts,
   and [retriggers](#retriggerable) if a new *TRIG* arrives while the envelope is in progress.
-- [Sustaining Envelope](#sustaining-envelope)
+- [Continuing Envelope](#continuing-envelope)
   A retriggerable chain
   that begins each envelope
   at the current output level of the chain.
@@ -122,7 +122,7 @@ each envelope after the first will begin
 at the voltage
 where the previous one left off:
 
-![Sustaining Envelope](images/v0.6/sustaining.png)
+![Sustaining Envelope](images/v0.6/continuing.png)
 
 ## Uninterruptible Envelope
 
@@ -130,8 +130,8 @@ To create a chain that ignores triggers
 while it is generating an envelope:
 
 - Add an [[Upstage]] module.
-- Connect the trigger source to Upstage's *⇒ TRIG* (trigger in) port.
-- Connect Upstage's  *TRIG ⇒* (trigger out) port
+- Connect the trigger source to Upstage's *TRIG* (trigger in) port.
+- Connect Upstage's  *TRIG* (trigger out) port
   to the first Stage's *TRIG* port.
 - Connect the final Stage's *ACTIVE* port
   to Upstage's *WAIT* port.
@@ -159,14 +159,14 @@ and the start of the next (green arrow).
 To create a self-retriggering chain:
 
 - Add an [[Upstage]] module.
-- Connect Upstage's  *TRIG ⇒* (trigger out) port
+- Connect Upstage's  *TRIG* (trigger out) port
   to the first Stage's *TRIG* port.
 - Connect the final Stage's *EOC* port
-  to Upstage's *⇒ TRIG* (trigger in) port.
+  to Upstage's *TRIG* (trigger in) port.
 
 The self-retriggering chain looks like this:
 
-![Self-Retriggering Envelope](images/self-retriggering.png)
+![Self-Retriggering Envelope](images/v0.6/self-retriggering.png)
 
 NOTE: There is no external trigger source for this chain!
 
