@@ -22,7 +22,7 @@ The range is 0 to 10 volts.
 A CV signal added to the *LEVEL* voltage
 to produce the *OUT* voltage.
 
-- **UNI/BI switch:**
+- **Range switch (UNI/BI):**
 Selects whether the *LEVEL* knob's range is unipolar (0 to 10 volts)
 or bipolar (-5 to 5 volts).
 
