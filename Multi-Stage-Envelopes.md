@@ -4,13 +4,15 @@ to create multi-stage envelopes.
 Here are some of the possibilities:
 
 - [Basic Multi-Stage Envelope](#basic-multi-stage-envelope):
-  Begins each envelope at 0 volts,
-  and [retriggers](#retriggerable) if a new *TRIG* arrives while the envelope is in progress.
-- [Uninterruptible Envelope](#uninterruptible-envelope):
-  Completes each envelope before accepting incoming triggers.
+  Generate a multi-stage envelope that starts at 0 volts,
+  and retriggers if a new *TRIG* arrives while the envelope is in progress.
+- [Preventing Retriggers](#preventing-retriggers):
+  Create an envelope that ignores triggers
+  while it is in progress.
 - [Self-Retriggering Envelope](#self-retriggering-envelope):
-  At the end of each envelope,
-  the chain automatically triggers a new envelope.
+  Create a multi-stage envelope that
+  automatically retriggers itself
+  when the last stage ends.
 
 ## Basic Multi-Stage Envelope
 
@@ -96,26 +98,24 @@ that starts a cascade of events:
   starting at 0 volts.
 - And the cycle repeats…
 
-### Retriggerable
-
-Note that a basic chain is *retriggerable*:
-
-![A basic chain is retriggerable](images/v0.6/retriggerable.png)
-
-The green arrow indicates where a new trigger arrives.
-The chain starts a new envelope,
-interrupting the one already in progress.
-
 **Variation:**
-If you wire the output of the final stage
-to the input of the first stage,
+If you wire the output of a basic chain
+to the first Stage's *IN* port.
 each envelope after the first will begin
 at the voltage
 where the previous one left off:
 
 ![Continuing Envelope](images/v0.6/continuing.png)
 
-## Uninterruptible Envelope
+**Note that a basic chain is *retriggerable*:**
+
+![A basic chain is retriggerable](images/retriggerable.png)
+
+The green arrow indicates where a new trigger arrives.
+The chain starts a new envelope,
+interrupting the one already in progress.
+
+## Preventing Retriggers
 
 To create a chain that ignores triggers
 while it is generating an envelope:
