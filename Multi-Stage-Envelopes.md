@@ -1,3 +1,10 @@
+**NOTE:** This wiki describes version 0.5.0 of DHE Modules,
+which will become obsolete when VCV Rack 0.6.0 is released.
+Find the documentation the upcoming release of DHE Modules
+at https://dhemery.github.io/DHE-Modules.
+
+***
+
 Stage modules can be chained
 to create multi-stage envelopes.
 
