@@ -1,11 +1,4 @@
-**NOTE:** This wiki describes version 0.5.0 of DHE Modules,
-which will become obsolete when VCV Rack 0.6.0 is released.
-Find the documentation the upcoming release of DHE Modules
-at https://dhemery.github.io/DHE-Modules.
-
-***
-
-<img style="padding-left: 10px" align="right" src="images/v0.6/upstage.png">
+<img style="padding-left: 10px" align="right" src="images/upstage.png">
 
 **Upstage** offers controls to enhance a chain of Stage modules.
 
@@ -29,10 +22,6 @@ The range is 0 to 10 volts.
 A CV signal added to the *LEVEL* voltage
 to produce the *OUT* voltage.
 
-- **Range switch (UNI/BI):**
-Selects whether the *LEVEL* knob's range is unipolar (0 to 10 volts)
-or bipolar (-5 to 5 volts).
-
 - **OUT (voltage):**
 The sum of the *LEVEL* voltage
 and the *CV* signal,
@@ -46,18 +35,18 @@ into a stream of triggers from some other source.
 Note that these controls have no effect
 when Upstage is in [Waiting Mode](#waiting-mode).
 
-- **TRIG (trigger in):**
+- **⇒ TRIG (trigger in):**
 An incoming trigger signal.
-Upstage forwards this signal to the *TRIG*
+Upstage forwards this signal to the *TRIG ⇒*
 (trigger out) port.
 
 - **TRIG (button):**
 While the *TRIG* button is pressed,
 Upstage sends 10 volts
-to the *TRIG* (trigger out) port.
+to the *TRIG ⇒* (trigger out) port.
 
-- **TRIG (trigger out):**
-Emits either the signal at the *TRIG* (trigger in) port
+- **TRIG ⇒ (trigger out):**
+Emits either the signal at the *⇒ TRIG* (trigger in) port
 or the trigger signal produced by the *TRIG* button,
 whichever is greater,
 to a maximum of 10 volts.
@@ -75,7 +64,7 @@ While the *WAIT* button is pressed,
 Upstage is in *Waiting* mode.
 
 When Upstage is in *Waiting Mode*,
-it sends 0 volts to *TRIG* (trigger out)
+it sends 0 volts to *TRIG ⇒* (trigger out)
 regardless of the state of
-the *TRIG* (trigger in) port
+the *⇒ TRIG* (trigger in) port
 and the *TRIG* button.

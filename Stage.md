@@ -1,11 +1,4 @@
-**NOTE:** This wiki describes version 0.5.0 of DHE Modules,
-which will become obsolete when VCV Rack 0.6.0 is released.
-Find the documentation the upcoming release of DHE Modules
-at https://dhemery.github.io/DHE-Modules.
-
-***
-
-<img style="padding-left: 10px" align="right" src="images/v0.6/stage.png">
+<img style="padding-left: 10px" align="right" src="images/stage.png">
 
 **Stage** is a chainable, single-stage envelope generator with shape control.
 
