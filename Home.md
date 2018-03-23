@@ -2,6 +2,12 @@
 
 VCV rack modules from Dale Emery.
 
+**NOTE:** This wiki describes version 0.5.0 of DHE Modules.
+For information about the latest version,
+see https://dhemery.github.io/DHE-Modules/.
+
+***
+
 Modules include:
 
 - [[Stage]]: A chainable, single stage envelope generator.

@@ -1,3 +1,9 @@
+**NOTE:** This wiki describes version 0.5.0 of DHE Modules.
+For information about the latest version,
+see https://dhemery.github.io/DHE-Modules/.
+
+***
+
 <img style="padding-left: 10px" align="right" src="images/stage.png">
 
 **Stage** is a chainable, single-stage envelope generator with shape control.
